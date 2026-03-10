@@ -1,10 +1,9 @@
 export default function Sidebar(){
     return(
-        <sidebar className="flex bg-gray-900 min-h-screen min-w-10">
-            <nav>
-                <ul>
-                </ul>
-            </nav>
+        <sidebar className="flex bg-[#cfcfcf] h-400 w-75 p-4">
+            <h1 className="text-2xl font-bold">
+            Sidebar
+          </h1>
         </sidebar>
     )
 }
