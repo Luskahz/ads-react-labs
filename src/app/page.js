@@ -1,11 +1,34 @@
-import CardUser from "@/components/CardUser"
+'use client'
+import LoadingGif from "./loading-gif.gif"
 import Footer from "@/components/Footer"
 import Header from "@/components/Header"
 import Sidebar from "@/components/Sidebar"
-import jeep1 from "@/app/jeep1.png"
-import ColorCard from "@/components/ColorCard"
+import CardUser from "@/components/CardUser"
+import { useEffect, useState } from "react";
+
 
 export default function Home() {
+ 
+  const[isLoading, setIsLoading] = useState(true);
+  const[users, setUsers] = useState([]);
+  
+  useEffect(()=>{
+
+    const getUsers = async () =>{
+      const response = await fetch('http://localhost:3333/user')
+      if(response.ok){
+        const data = await response.json()
+        console.log(data)
+        setUsers(data.users)
+      }else{
+        const data = await response.json()
+        console.log('Erro ao puxar os usuarios', data)
+      }
+    }
+    getUsers()
+    setIsLoading(false)
+  }, [])
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -19,7 +42,9 @@ export default function Home() {
           </h1>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-            <ColorCard/>
+          { isLoading? ( <img className= "h-10 w-10 " src={LoadingGif.src} alt="loading" />) : (
+            users.map(user => <CardUser key={user.id} photo={user.avatar} name={user.name} gmail={user.gmail}/>)
+          )}
           </div>
         </div>
       </main>

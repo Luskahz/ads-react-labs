@@ -1,28 +1,45 @@
-import Logo from "./logo"
-import { BsTelephone } from "react-icons/bs";
+import Logo from "./Logo";
+import { FaPhoneAlt as IconPhone, FaHome as IconHome } from "react-icons/fa";
 
-export default function Header(){
-    return(
-        <header className=" text-sm flex flex-row justify-between items-center h-15 min-w-full bg-mist-950 absolute top-0 left-0 p-4">
-            <Logo />
-            <nav >
-                <ul className="flex flex-row gap-10 p-2 text-gray-50">
-                    <li>
-                        Home
-                    </li>
-                    <li>
-                        Sobre
-                    </li>
-                    <li>
-                        FAQ
-                    </li>
-                    <li className="flex flex-row gap-1 ">
-                        <BsTelephone
-                        className=""/>
-                        Contatos
-                    </li>
-                </ul>
-            </nav>
-        </header>
-    )
+export default function Header() {
+  return (
+    <header style={styles.container}>
+      <Logo />
+      <nav>
+        <ul style={styles.nav}>
+          <li style={styles.item}>
+            <IconHome /> Home
+          </li>
+          <li style={styles.item}>Sobre</li>
+          <li style={styles.item}>FAQ</li>
+          <li style={styles.item}>
+            <IconPhone /> Contato
+          </li>
+          <li style={styles.item}><button type="button">Cadastre-se</button></li>
+        </ul>
+      </nav>
+    </header>
+  );
 }
+
+const styles = {
+  // CSS-in-JS
+  container: {
+    backgroundColor: "#000",
+    color: "#FFF",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 20,
+  },
+  nav: {
+    display: "flex",
+    listStyleType: "none",
+    gap: 20,
+  },
+  item: {
+    display: "flex",
+    alignItems: "center",
+    gap: 5,
+  },
+};
