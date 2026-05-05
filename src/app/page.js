@@ -1,62 +1,74 @@
-"use client";
-import LoadingGif from "./loading-gif.gif";
+'use client';
+import CardUser from "@/components/CardUser";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
-import CardUser from "@/components/CardUser";
 import { useEffect, useState } from "react";
+import { useUserStore } from "@/stores/useStore";
 
 export default function Home() {
+
   const [isLoading, setIsLoading] = useState(true);
-  const [users, setUsers] = useState([]);
+  const {users, updateUsers } = useUserStore();
+
 
   useEffect(() => {
+
     const getUsers = async () => {
-      const response = await fetch("http://localhost:3333/user");
-      if (response.ok) {
+      const response = await fetch('http://localhost:3333/user')
+      if(response.ok){
         const data = await response.json();
         console.log(data);
-        setUsers(data.users);
-      } else {
-        const data = await response.json();
-        console.log("Erro ao puxar os usuarios", data);
+        updateUsers(data.users);
+      } else{
+        const data = await response?.json();
+        console.error('Erro ao buscar usuários', data);
       }
-    };
-    getUsers();
-    setIsLoading(false);
-  }, []);
+    }
+    getUsers()
+    setIsLoading(false)
+  }, [updateUsers])
 
   return (
-    <div className="flex flex-col min-h-screen ">
+    <div>
       <Header />
-
-      <main className="flex flex-col md:flex-row p-10 pt-20 gap-5 bg-gray-200 flex-1 ">
+      <section style={styles.section}>
         <Sidebar />
-
-        <div className="gap-10">
-          <h1 className="text-2xl font-bold">Home</h1>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 relative">
-            {isLoading ? (
-              <img className="h-10 w-10 " src={LoadingGif.src} alt="loading" />
-            ) : (
-              users.map((user) => (
-                <CardUser
+        <main>
+          <h1>Home</h1>
+          <p>Conteúdo da página Home</p>
+          <div style={styles.container}>
+        </div>
+          <div style={styles.users}>
+            {isLoading ? <p>Carregando...</p> : 
+              users.map(user => 
+                <CardUser 
                   key={user.id}
                   id={user.id}
                   avatar={user.avatar}
                   name={user.name}
                   email={user.email}
-                  users={users}
-                  setUsers={setUsers}
                 />
-              ))
-            )}
+              )
+            }
           </div>
-        </div>
-      </main>
-
+          
+        </main>
+      </section>
       <Footer />
     </div>
   );
 }
+
+const styles = {
+  section: {
+    display: "flex",
+    gap: 20,
+    padding: 20,
+  },
+  users: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 20
+  }
+};

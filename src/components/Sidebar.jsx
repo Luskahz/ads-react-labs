@@ -1,9 +1,18 @@
-export default function Sidebar(){
-    return(
-        <sidebar className="hidden md:flex bg-[#cfcfcf] h-400 w-75 p-4 ">
-            <h1 className="text-2xl font-bold">
-            Sidebar
-          </h1>
-        </sidebar>
-    )
+export default function Sidebar() {
+  return (
+    <aside style={styles.container}>
+      <h2>Sidebar</h2>
+      <p>Conteúdo do sidebar</p>
+    </aside>
+  );
 }
+
+const styles = {
+  container: {
+    backgroundColor: "#f0f0f0",
+    padding: 20,
+    width: 250,
+    height: "90vh",
+    boxSizing: "border-box",
+  },
+};

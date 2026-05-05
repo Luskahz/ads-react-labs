@@ -4,6 +4,8 @@ import { useState } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import { useSearchParams } from "next/navigation";
+import { useUserStore } from "@/stores/useStore";
 
 export default function SignUp() {
 
@@ -11,6 +13,9 @@ export default function SignUp() {
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");
   const [avatar, setAvatar] = useState("");
+  const {addUser} = useUserStore;
+
+  const searchParams = useSearchParams()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -24,6 +29,7 @@ export default function SignUp() {
     if(response.ok){
       const data = await response.json();
       console.log(data);
+      addUser(data.user)
     } else{
       const data = await response?.json();
       console.error('Erro ao criar conta', data);
@@ -38,6 +44,8 @@ export default function SignUp() {
         <main>
           <h1>Cadastre-se</h1>
           <p>Preencha o formulário abaixo para criar sua conta:</p>
+          <p>Usuário ID: {searchParams.get('id')}</p>
+          <p>Usuário Nome: {searchParams.get('name')}</p>
           <form style={styles.form} onSubmit={handleSubmit}>
             <label htmlFor="name">Nome:</label>
             <input type="text" id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} style={styles.textInput} />
